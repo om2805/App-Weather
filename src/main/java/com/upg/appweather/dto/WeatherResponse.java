@@ -3,13 +3,23 @@ package com.upg.appweather.dto;
 public class WeatherResponse {
     private Location location;
     private Current current;
+    private Forecast forecast;
+
+    public WeatherResponse(Location location, Current current, Forecast forecast) {
+        this.location = location;
+        this.current = current;
+        this.forecast = forecast;
+    }
 
     public WeatherResponse() {
     }
 
-    public WeatherResponse(Location location, Current current) {
-        this.location = location;
-        this.current = current;
+    public Forecast getForecast() {
+        return forecast;
+    }
+
+    public void setForecast(Forecast forecast) {
+        this.forecast = forecast;
     }
 
     // Getters and Setters
