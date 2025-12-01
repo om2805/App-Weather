@@ -3,18 +3,16 @@ package com.upg.appweather.controller;
 import com.upg.appweather.dto.WeatherResponse;
 import com.upg.appweather.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin
 @RestController
 @RequestMapping("/weather")
 public class Controller {
     @Autowired
     WeatherService weatherService;
-    @GetMapping("/{city}/{days}")
-    public WeatherResponse getWeather(@PathVariable String city,@PathVariable int days){
-        return weatherService.getCurrentWeather(city,days);
+    @GetMapping("/{city}")
+    public WeatherResponse getWeatherData(@PathVariable("city") String city) {
+        return weatherService.getData(city);
     }
 }
